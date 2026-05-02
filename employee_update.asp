@@ -6,9 +6,10 @@
 
 <%
 ' Controller for employee_list.asp
-Dim uid, action
-uid = Request.QueryString("id")
-action = Request.QueryString("action")
+Dim uid, action, requestMethod
+uid = Request("id")
+action = LCase(Trim(Request("action")))
+requestMethod = UCase(Request.ServerVariables("REQUEST_METHOD"))
 
 Dim name, icno, dob, phone, department_id, state_id, rank_id
 Dim validationErrors
@@ -21,8 +22,20 @@ state_id = Request.Form("state_id")
 rank_id = Request.Form("rank_id")
 
 If action = "delete" Then
+	If requestMethod <> "POST" Then
+		Response.Status = "405 Method Not Allowed"
+		Response.Write("Method Not Allowed")
+		Response.End
+	End If
+
+	If Session("loggedIn") <> True Then
+		Response.Redirect "/default.asp"
+		Response.End
+	End If
+
 	DeleteStaff objConn, uid
 	Response.Redirect "/employee_list.asp"
+	Response.End
 End If
 ' get form data for update or insert
 

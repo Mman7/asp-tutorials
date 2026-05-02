@@ -55,11 +55,16 @@ navbarTitle = "Employee List"
 							href="/employee_edit.asp?id=<%= row("staff_id") %>"
 							>Edit</a
 						>
-						<a
-							class="btn btn-danger btn-sm"
-							href="/employee_update.asp?id=<%= row("staff_id") %>&action=delete"
-							>Delete</a
+						<form
+							method="post"
+							action="/employee_update.asp?id=<%= row("staff_id") %>"
+							style="display: inline"
 						>
+							<input type="hidden" name="action" value="delete" />
+							<button type="submit" class="btn btn-danger btn-sm">
+								Delete
+							</button>
+						</form>
 					</td>
 				</tr>
 				<%
