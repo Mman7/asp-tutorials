@@ -17,7 +17,9 @@ End If
 <%
 ' UI related variables and functions
 Dim navbarTitle
+Dim loginError
 navbarTitle = "Login"
+loginError = Request.QueryString("login_error")
 
 %>
 
@@ -26,17 +28,27 @@ navbarTitle = "Login"
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<!--#include file="includes/boostrapLink.asp"-->
+		<!--#include file="includes/ui/src_link.asp"-->
 		<title>Login</title>
+		<script src="includes/utils/login_failed.js"></script>
 	</head>
 	<body class="bg-dark text-light">
-		<!--#include file="includes/header.asp"-->
+		<!--#include file="includes/ui/header.asp"-->
+		<!-- Invalid Login Modal -->
+		<%
+		If loginError = "1" Then
+		%>
+		<!--#include file="includes/ui/login_failed_modal.asp"-->
+		<%
+		End If
+		%>
 		<div class="container d-flex justify-content-center align-items-center">
 			<div class="w-100" style="max-width: 420px">
 				<h1 class="text-center mb-4">Login</h1>
 				<form
-					method="post"
+					id="loginForm"
 					action="/includes/login_controller.asp?action=login"
+					method="post"
 				>
 					<div class="mb-3">
 						<label for="username" class="form-label">Username</label>
@@ -58,7 +70,9 @@ navbarTitle = "Login"
 							required
 						/>
 					</div>
-					<button type="submit" class="btn btn-primary">Login</button>
+					<button id="loginBtn" type="submit" class="btn btn-primary">
+						Login
+					</button>
 				</form>
 			</div>
 		</div>
