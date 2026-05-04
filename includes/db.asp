@@ -202,6 +202,51 @@ Function GetDepartments(objConn)
 	GetDepartments = rows
 End Function
 
+Sub UpdateDepartment(objConn, id, name)
+	Const adVarChar = 200, adInteger = 3
+	Const adParamInput = 1, adCmdText = 1
+
+	Dim cmd
+	Set cmd = Server.CreateObject("ADODB.Command")
+	cmd.ActiveConnection = objConn
+	cmd.CommandType = adCmdText
+	cmd.CommandText = "UPDATE department SET department_name = ? WHERE department_id = ?"
+	cmd.Parameters.Append cmd.CreateParameter("p1", adVarChar, adParamInput, 100, name)
+	cmd.Parameters.Append cmd.CreateParameter("p2", adInteger, adParamInput, , CInt(id))
+	cmd.Prepared = True
+	cmd.Execute
+	Set cmd = Nothing
+End Sub
+
+Sub AddDepartment(objConn, name)
+	Const adVarChar = 200
+	Const adParamInput = 1, adCmdText = 1
+
+	Dim cmd
+	Set cmd = Server.CreateObject("ADODB.Command")
+	cmd.ActiveConnection = objConn
+	cmd.CommandType = adCmdText
+	cmd.CommandText = "INSERT INTO department (department_name) VALUES (?)"
+	cmd.Parameters.Append cmd.CreateParameter("p1", adVarChar, adParamInput, 100, name)
+	cmd.Prepared = True
+	cmd.Execute
+	Set cmd = Nothing
+End Sub
+
+Sub DeleteDepartment(objConn, id)
+	Const adInteger = 3
+	Const adParamInput = 1, adCmdText = 1
+
+	Dim cmd
+	Set cmd = Server.CreateObject("ADODB.Command")
+	cmd.ActiveConnection = objConn
+	cmd.CommandType = adCmdText
+	cmd.CommandText = "DELETE FROM department WHERE department_id = ?"
+	cmd.Parameters.Append cmd.CreateParameter("p1", adInteger, adParamInput, , CInt(id))
+	cmd.Execute
+	Set cmd = Nothing
+End Sub
+
 Function GetStates(objConn)
 	Dim rs, rows, idx
 	rows = Array()
@@ -278,6 +323,52 @@ Function GetRanks(objConn)
 	' Return array of dictionaries
 	GetRanks = rows
 End Function
+
+' update Rank
+Sub UpdateRank(objConn, id, name)
+	Const adVarChar = 200, adInteger = 3
+	Const adParamInput = 1, adCmdText = 1
+
+	Dim cmd
+	Set cmd = Server.CreateObject("ADODB.Command")
+	cmd.ActiveConnection = objConn
+	cmd.CommandType = adCmdText
+	cmd.CommandText = "UPDATE [rank] SET rank_name = ? WHERE rank_id = ?"
+	cmd.Parameters.Append cmd.CreateParameter("p1", adVarChar, adParamInput, 100, name)
+	cmd.Parameters.Append cmd.CreateParameter("p2", adInteger, adParamInput, , CInt(id))
+	cmd.Prepared = True
+	cmd.Execute
+	Set cmd = Nothing
+End Sub
+
+Sub AddRank(objConn, name)
+	Const adVarChar = 200
+	Const adParamInput = 1, adCmdText = 1
+
+	Dim cmd
+	Set cmd = Server.CreateObject("ADODB.Command")
+	cmd.ActiveConnection = objConn
+	cmd.CommandType = adCmdText
+	cmd.CommandText = "INSERT INTO [rank] (rank_name) VALUES (?)"
+	cmd.Parameters.Append cmd.CreateParameter("p1", adVarChar, adParamInput, 100, name)
+	cmd.Prepared = True
+	cmd.Execute
+	Set cmd = Nothing
+End Sub
+
+Sub DeleteRank(objConn, id)
+	Const adInteger = 3
+	Const adParamInput = 1, adCmdText = 1
+
+	Dim cmd
+	Set cmd = Server.CreateObject("ADODB.Command")
+	cmd.ActiveConnection = objConn
+	cmd.CommandType = adCmdText
+	cmd.CommandText = "DELETE FROM [rank] WHERE rank_id = ?"
+	cmd.Parameters.Append cmd.CreateParameter("p1", adInteger, adParamInput, , CInt(id))
+	cmd.Execute
+	Set cmd = Nothing
+End Sub
 
 Function CheckPhoneNumberIsUnique(objConn, phone, currentId)
 	Const adVarChar = 200, adInteger = 3, adParamInput = 1, adCmdText = 1
@@ -357,6 +448,7 @@ Function checkUserValid(username, password)
 	Set rs = cmd.Execute
 	Set cmd = Nothing
 
+	' if no record found, return false
 	If rs.EOF Then
 		checkUserValid = False
 		rs.Close
@@ -364,6 +456,7 @@ Function checkUserValid(username, password)
 		Exit Function
 	End If
 
+	' if record found, return true
 	checkUserValid = True
 	rs.Close
 	Set rs = Nothing

@@ -9,6 +9,7 @@ uid = Request.QueryString("id")
 
 If uid = "" Then
 	Response.Redirect "/employee_list.asp"
+	Response.End
 End If
 
 Dim staffData, isNew
@@ -17,8 +18,7 @@ Dim staffData, isNew
 If uid = "new" Then
 	isNew = True
 Else
-	' get staff data from db for existing staff
-	Set staffData = GetStaff(objConn, uid)
+	isNew = False
 End If
 
 ' if no staff found,is new staff, initialize empty data
@@ -80,11 +80,11 @@ End Function
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<!--#include file="includes/boostrapLink.asp"-->
+		<!--#include file="includes/ui/src_link.asp"-->
 		<title><%= FormTitle() %></title>
 	</head>
 	<body class="bg-dark text-light">
-		<!--#include file="includes/header.asp"-->
+		<!--#include file="includes/ui/header.asp"-->
 		<div class="container">
 			<h1><%= FormTitle() %></h1>
 			<form
@@ -117,7 +117,7 @@ End Function
 				<div class="mb-3">
 					<label for="staff_phone" class="form-label">Phone</label>
 					<input
-						type="tel"
+						type="number"
 						class="form-control"
 						id="staff_phone"
 						numberonly="true"

@@ -17,16 +17,13 @@ INSERT INTO state (state_name) VALUES
 ('Melaka'),
 ('Negeri Sembilan'),
 ('Pahang'),
+('Penang'),
 ('Perak'),
 ('Perlis'),
-('Penang'),
 ('Selangor'),
 ('Terengganu'),
 ('Sabah'),
-('Sarawak'),
-('Kuala Lumpur'),
-('Putrajaya'),
-('Labuan');
+('Sarawak');
 
 -- ranks
 INSERT INTO rank (rank_name) VALUES
@@ -43,7 +40,7 @@ INSERT INTO staff (staff_name, staff_icno, staff_phone, staff_dob, department_id
 ('Siti Nur','920202022345','0132345678','1992-02-02',1,10,2),
 ('Lim Hock','910303033456','0143456789','1991-03-03',2,9,4),
 ('Tan Wei','930404044567','0154567890','1993-04-04',2,3,3),
-('Ong Lee','940505055678','0165678901','1994-05-05',3,14,2),
+('Ong Lee','940505055678','0165678901','1994-05-05',3,13,2),
 ('Devi Kumar','950606066789','0176789012','1995-06-06',4,2,3),
 ('Raj Singh','960707077890','0187890123','1996-07-07',3,4,4),
 ('Nurul Aina','970808088901','0198901234','1997-08-08',4,11,2),
@@ -53,7 +50,7 @@ INSERT INTO staff (staff_name, staff_icno, staff_phone, staff_dob, department_id
 ('Haziq Rahman','010303123456','0233456789','2001-03-03',3,7,2),
 ('Mei Ling','020404014567','0244567890','2002-04-04',2,9,1),
 ('Chong Ming','030505025678','0255678901','2003-05-05',4,10,4),
-('Lina Rosli','040606036789','0266789012','2004-06-06',5,15,6);
+('Lina Rosli','040606036789','0266789012','2004-06-06',5,13,6);
 
 INSERT INTO [user] (username, password) VALUES
 ('admin123', '123admin123');

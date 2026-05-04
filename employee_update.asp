@@ -46,7 +46,7 @@ dob = Trim(dob)
 
 validationErrors = BuildStaffValidationErrors(objConn, uid, name, phone, icno, dob, department_id, state_id, rank_id)
 
-If validationErrors <> "" And (action = "update" Or action = "insert") Then
+If validationErrors <> "" And (action = "insert") Then
 	Response.Write("<h3>Validation failed</h3>")
 	Response.Write(validationErrors)
 	Response.End
@@ -56,12 +56,15 @@ If action = "update" Then
 	UpdateStaff objConn, uid, name, phone, icno, dob, department_id, state_id, rank_id
 
 	Response.Redirect "/employee_list.asp"
+	Response.End
 End If
 
 If action = "insert" Then
 	AddStaff objConn, name, phone, icno, dob, department_id, state_id, rank_id
 
 	Response.Redirect "/employee_list.asp"
+	Response.End
+
 End If
 
 %>

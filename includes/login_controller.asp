@@ -1,4 +1,3 @@
-'
 <!--#include file="db.asp"-->
 <%
 ' Controller for login form
@@ -34,7 +33,8 @@ If action = "login" Then
 		Response.Redirect "/employee_list.asp"
 		Response.End
 	Else
-		Response.Write("<h3>Invalid username or password</h3>")
+		Response.Redirect("/default.asp?login_error=1")
+		Response.End
 	End If
 End If
 

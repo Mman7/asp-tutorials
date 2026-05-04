@@ -14,10 +14,10 @@ navbarTitle = "Employee List"
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<title>Employee Management</title>
-		<!--#include file="includes/boostrapLink.asp"-->
+		<!--#include file="includes/ui/src_link.asp"-->
 	</head>
 	<body class="bg-dark text-light px-4">
-		<!--#include file="includes/header.asp"-->
+		<!--#include file="includes/ui/header.asp"-->
 
 		<table class="table table-hover table-dark">
 			<thead>
@@ -42,29 +42,22 @@ navbarTitle = "Employee List"
 					Set row = staffData(i)
 				%>
 				<tr>
-					<td><%= row("staff_name") %></td>
-					<td><%= row("staff_icno") %></td>
-					<td><%= row("staff_phone") %></td>
-					<td><%= row("staff_dob") %></td>
-					<td><%= row("state_name") %></td>
-					<td><%= row("rank_name") %></td>
-					<td><%= row("department_name") %></td>
+					<td><%= Server.HTMLEncode(CStr(row("staff_name"))) %></td>
+					<td><%= Server.HTMLEncode(CStr(row("staff_icno"))) %></td>
+					<td><%= Server.HTMLEncode(CStr(row("staff_phone"))) %></td>
+					<td><%= Server.HTMLEncode(CStr(row("staff_dob"))) %></td>
+					<td><%= Server.HTMLEncode(CStr(row("state_name"))) %></td>
+					<td><%= Server.HTMLEncode(CStr(row("rank_name"))) %></td>
+					<td><%= Server.HTMLEncode(CStr(row("department_name"))) %></td>
 					<td>
 						<a
 							class="btn btn-primary btn-sm"
-							href="/employee_edit.asp?id=<%= row("staff_id") %>"
+							href="/employee_edit.asp?id=<%= Server.HTMLEncode(CStr(row("staff_id"))) %>"
 							>Edit</a
 						>
-						<form
-							method="post"
-							action="/employee_update.asp?id=<%= row("staff_id") %>"
-							style="display: inline"
-						>
-							<input type="hidden" name="action" value="delete" />
-							<button type="submit" class="btn btn-danger btn-sm">
-								Delete
-							</button>
-						</form>
+
+						<input type="hidden" name="action" value="delete" />
+						<button onclick="" class="btn btn-danger btn-sm">Delete</button>
 					</td>
 				</tr>
 				<%
