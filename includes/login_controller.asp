@@ -24,9 +24,13 @@ End If
 
 If action = "login" Then
 	If checkUserValid(username, password) Then
-		' TODO set session or cookie for logged in user
+		' Set session now and persist login for 7 days.
 		Session("username") = username
 		Session("loggedIn") = True
+		Response.Cookies("auth_username") = username
+		Response.Cookies("auth_username").Expires = DateAdd("d", 7, Now())
+		Response.Cookies("auth_loggedIn") = "1"
+		Response.Cookies("auth_loggedIn").Expires = DateAdd("d", 7, Now())
 		Response.Redirect "/employee_list.asp"
 		Response.End
 	Else
